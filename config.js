@@ -6,7 +6,7 @@
    ============================================================ */
 window.KVM_CONFIG = {
   // Supabase > Project Settings > API
-  supabaseUrl: "https://ddsqaqozwtvaoalnsjht.supabase.co/rest/v1/",
+  supabaseUrl: "https://ddsqaqozwtvaoalnsjht.supabase.co",
   supabaseAnonKey: "sb_publishable_oXE_-6fDBbsvY_LMO9QK_A_LwDKboxT",
 
   // Direct links to the files attached to a GitHub Release.
