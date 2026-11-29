@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download and guide - KVM Link</title>
+  <meta name="description" content="Download the KVM Link Windows installer and Android companion app, with a step-by-step guide for USB and Wi-Fi.">
+  <meta name="theme-color" content="#11141B">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("kvm_lang");
+        if (!l) l = (navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="download" data-meta="meta.download">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#181C26" stroke="rgba(143,176,255,.3)"/>
+          <rect x="5" y="9" width="14" height="10" rx="2" fill="none" stroke="#8FB0FF" stroke-width="1.8"/>
+          <path d="M3.5 22h17" stroke="#8FB0FF" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="22" y="8" width="6" height="12" rx="1.8" fill="#8FB0FF"/>
+        </svg>
+        <span>KVM Link</span>
+      </a>
+      <nav class="nav" data-i18n-aria="a11y.nav">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="download.html" aria-current="page" data-i18n="nav.download"></a>
+        <a href="feedback.html" data-i18n="nav.feedback"></a>
+      </nav>
+      <div class="lang-toggle" role="group" data-i18n-aria="a11y.lang">
+        <button type="button" data-lang-btn="ar" aria-pressed="false">AR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-title">
+        <h1 data-i18n="dl.title"></h1>
+        <p data-i18n="dl.sub"></p>
+      </div>
+
+      <!-- Download hub -->
+      <div class="dl-grid">
+        <section class="card dl-card" aria-labelledby="dl-win-h">
+          <h2 id="dl-win-h" data-i18n="dl.win.title"></h2>
+          <div class="dl-meta">
+            <span class="badge badge-mono" id="versionBadge"></span>
+            <span class="badge" data-i18n="dl.win.badge"></span>
+          </div>
+          <p data-i18n="dl.win.desc"></p>
+          <a class="btn btn-primary" href="#" data-dl="windows" data-i18n="dl.win.btn"></a>
+          <p class="dl-msg" id="dlmsg-windows" role="status"></p>
+        </section>
+
+        <section class="card dl-card" aria-labelledby="dl-and-h">
+          <h2 id="dl-and-h" data-i18n="dl.and.title"></h2>
+          <div class="dl-meta">
+            <span class="badge" data-i18n="dl.and.badge"></span>
+            <span class="badge badge-mono">KVM Launcher</span>
+          </div>
+          <p data-i18n="dl.and.desc"></p>
+          <a class="btn btn-primary" href="#" data-dl="android" data-i18n="dl.and.btn"></a>
+          <p class="dl-msg" id="dlmsg-android" role="status"></p>
+        </section>
+      </div>
+
+      <!-- Guide -->
+      <section class="guide-block" aria-labelledby="guide-h">
+        <h2 id="guide-h" data-i18n="guide.title"></h2>
+
+        <div class="perf-note" style="margin-bottom:40px">
+          <h3 style="font-size:1.05rem" data-i18n="guide.install.title"></h3>
+          <p data-i18n-html="guide.install.p1"></p>
+          <p data-i18n-html="guide.install.p2"></p>
+        </div>
+
+        <div class="tabs" role="tablist" data-i18n-aria="tab.label">
+          <button type="button" role="tab" id="tab-usb" aria-selected="true" aria-controls="panel-usb" data-i18n="tab.usb"></button>
+          <button type="button" role="tab" id="tab-wifi" aria-selected="false" aria-controls="panel-wifi" tabindex="-1" data-i18n="tab.wifi"></button>
+        </div>
+
+        <!-- USB -->
+        <div class="tab-panel" id="panel-usb" role="tabpanel" aria-labelledby="tab-usb">
+          <ol class="steps">
+            <li>
+              <h4 data-i18n="usb.s1.t"></h4>
+              <p data-i18n-html="usb.s1.d"></p>
+            </li>
+            <li>
+              <h4 data-i18n="usb.s2.t"></h4>
+              <p data-i18n-html="usb.s2.d"></p>
+            </li>
+            <li>
+              <h4 data-i18n="usb.s3.t"></h4>
+              <p data-i18n-html="usb.s3.d"></p>
+              <p data-i18n-html="usb.s3.d2"></p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Wi-Fi -->
+        <div class="tab-panel" id="panel-wifi" role="tabpanel" aria-labelledby="tab-wifi" hidden>
+          <p class="guide-intro" data-i18n-html="wifi.intro"></p>
+
+          <div class="method">
+            <h3>
+              <span data-i18n="wifi.a.title"></span>
+              <span class="badge" data-i18n="wifi.a.badge"></span>
+            </h3>
+            <ol class="steps">
+              <li><h4 data-i18n="wifi.a.s1.t"></h4><p data-i18n-html="wifi.a.s1.d"></p></li>
+              <li><h4 data-i18n="wifi.a.s2.t"></h4><p data-i18n-html="wifi.a.s2.d"></p></li>
+              <li><h4 data-i18n="wifi.a.s3.t"></h4><p data-i18n-html="wifi.a.s3.d"></p></li>
+            </ol>
+          </div>
+
+          <div class="method">
+            <h3>
+              <span data-i18n="wifi.b.title"></span>
+              <span class="badge" data-i18n="wifi.b.badge"></span>
+            </h3>
+            <ol class="steps">
+              <li><h4 data-i18n="wifi.b.s1.t"></h4><p data-i18n-html="wifi.b.s1.d"></p></li>
+              <li><h4 data-i18n="wifi.b.s2.t"></h4><p data-i18n-html="wifi.b.s2.d"></p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p data-i18n="footer.rights"></p></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

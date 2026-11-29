@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback and ticket tracking - KVM Link</title>
+  <meta name="description" content="Send a suggestion or complaint about KVM Link, and track your complaint with its ticket ID.">
+  <meta name="theme-color" content="#11141B">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("kvm_lang");
+        if (!l) l = (navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="feedback" data-meta="meta.feedback">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#181C26" stroke="rgba(143,176,255,.3)"/>
+          <rect x="5" y="9" width="14" height="10" rx="2" fill="none" stroke="#8FB0FF" stroke-width="1.8"/>
+          <path d="M3.5 22h17" stroke="#8FB0FF" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="22" y="8" width="6" height="12" rx="1.8" fill="#8FB0FF"/>
+        </svg>
+        <span>KVM Link</span>
+      </a>
+      <nav class="nav" data-i18n-aria="a11y.nav">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="download.html" data-i18n="nav.download"></a>
+        <a href="feedback.html" aria-current="page" data-i18n="nav.feedback"></a>
+      </nav>
+      <div class="lang-toggle" role="group" data-i18n-aria="a11y.lang">
+        <button type="button" data-lang-btn="ar" aria-pressed="false">AR</button>
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-title">
+        <h1 data-i18n="fb.title"></h1>
+        <p data-i18n="fb.sub"></p>
+      </div>
+
+      <div class="feedback-grid">
+        <!-- Submission form -->
+        <form class="form card" id="fbForm" novalidate>
+          <div class="field">
+            <label for="fbType" data-i18n="fb.type"></label>
+            <select class="select" id="fbType" name="type">
+              <option value="suggestion" data-i18n="fb.type.suggestion"></option>
+              <option value="complaint" data-i18n="fb.type.complaint"></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fbName"><span data-i18n="fb.name"></span></label>
+            <input class="input" id="fbName" name="name" type="text" maxlength="80" autocomplete="name" required>
+            <p class="field-error" id="err-name" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fbDiscord"><span data-i18n="fb.discord"></span><span class="opt" data-i18n="fb.optional"></span></label>
+              <input class="input mono" id="fbDiscord" name="discord" type="text" maxlength="64" data-i18n-placeholder="fb.discord.ph" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fbEmail"><span data-i18n="fb.email"></span><span class="opt" data-i18n="fb.optional"></span></label>
+              <input class="input mono" id="fbEmail" name="email" type="email" maxlength="120" data-i18n-placeholder="fb.email.ph" autocomplete="email">
+              <p class="field-error" id="err-email" role="alert"></p>
+            </div>
+          </div>
+          <p style="margin:-8px 0 0;font-size:.88rem;color:var(--text-faint)" data-i18n="fb.contact.hint"></p>
+
+          <!-- Complaint-only fields -->
+          <div class="field-row" data-only="complaint" hidden>
+            <div class="field">
+              <label for="fbPlatform" data-i18n="fb.platform"></label>
+              <select class="select" id="fbPlatform" name="platform">
+                <option value="windows" data-i18n="fb.platform.windows"></option>
+                <option value="android" data-i18n="fb.platform.android"></option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fbIssue" data-i18n="fb.issue"></label>
+              <select class="select" id="fbIssue" name="issue">
+                <option value="usb" data-i18n="fb.issue.usb"></option>
+                <option value="wifi" data-i18n="fb.issue.wifi"></option>
+                <option value="mouse" data-i18n="fb.issue.mouse"></option>
+                <option value="keyboard" data-i18n="fb.issue.keyboard"></option>
+                <option value="clipboard" data-i18n="fb.issue.clipboard"></option>
+                <option value="launcher" data-i18n="fb.issue.launcher"></option>
+                <option value="other" data-i18n="fb.issue.other"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fbMessage" id="fbMsgLabel" data-i18n="fb.msg.suggestion"></label>
+            <textarea class="textarea" id="fbMessage" name="message" maxlength="4000" data-i18n-placeholder="fb.msg.suggestion.ph" required></textarea>
+            <p class="field-error" id="err-message" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="fbSend" data-i18n="fb.send.suggestion"></button>
+            <p class="form-msg" id="fbFormMsg" role="alert"></p>
+          </div>
+        </form>
+
+        <!-- Success card -->
+        <section class="card ticket-card" id="fbSuccess" hidden aria-live="polite">
+          <h3 id="okTitle" data-i18n="fb.ok.suggestion.t"></h3>
+          <p id="okDesc" data-i18n="fb.ok.suggestion.d"></p>
+          <div class="ticket-id-row" id="ticketRow" hidden>
+            <span class="ticket-id" id="okTicketId"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="okCopy" data-i18n="fb.copy"></button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="okAgain" data-i18n="fb.ok.again"></button>
+        </section>
+      </div>
+
+      <!-- Tracking -->
+      <section class="track-block" aria-labelledby="track-h" id="track">
+        <div class="section-head">
+          <h2 id="track-h" data-i18n="tr.title"></h2>
+          <p data-i18n="tr.sub"></p>
+        </div>
+        <form class="track-form" id="trackForm" novalidate>
+          <input class="input mono" id="trackInput" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" data-i18n-placeholder="tr.ph" data-i18n-aria="tr.label">
+          <button class="btn btn-primary" type="submit" id="trackBtn" data-i18n="tr.btn"></button>
+        </form>
+        <p class="field-error" id="trackErr" role="alert" style="margin-top:10px"></p>
+        <div class="track-result" id="trackResult" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p data-i18n="footer.rights"></p></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
